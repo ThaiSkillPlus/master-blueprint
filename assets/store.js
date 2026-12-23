@@ -1,16 +1,19 @@
 /* ชั้นข้อมูลของระบบ
    ต้นแบบนี้เก็บข้อมูลไว้ในเบราว์เซอร์ของผู้ทดลอง ตอนใช้งานจริงให้เปลี่ยน load/save ไปเรียก Apps Script โดยไม่ต้องแก้หน้าจอ */
 (() => {
+  /* ชื่อ สี และสาระหลัก อ้างอิงสไลด์ "สรุป Master Blueprint ของฝ่ายการพยาบาล" */
   const PILLARS = [
-    { n: 1, th: 'ภาวะผู้นำทางการพยาบาล', en: 'Nurse Leadership', c: '#FF6A5E' },
-    { n: 2, th: 'สมรรถนะประจำตำแหน่ง', en: 'Functional Competency', c: '#FFB000' },
-    { n: 3, th: 'ความเชี่ยวชาญเฉพาะด้าน', en: 'Expert Competency', c: '#B9DF45' },
-    { n: 4, th: 'ผู้สืบทอดตำแหน่ง', en: 'Talent & Successor', c: '#33CF95' },
-    { n: 5, th: 'บริการ', en: 'Service', c: '#35C3F0' },
-    { n: 6, th: 'จริยธรรมวิชาชีพ', en: 'Ethics', c: '#8EA8FF' },
-    { n: 7, th: 'ความปลอดภัยและคุณภาพ', en: 'Safety & Quality', c: '#CF9BFF' },
-    { n: 8, th: 'สมดุลชีวิต', en: 'Wellbeing', c: '#FF93C9' }
+    { n: 1, th: 'ภาวะผู้นำทางการพยาบาล', en: 'Nurse Leadership', c: '#1B8F6E', on: '#fff', b: ['การสื่อสาร', 'การแก้ปัญหาและตัดสินใจ', 'ยืดหยุ่น ปรับตัว'] },
+    { n: 2, th: 'สมรรถนะประจำตำแหน่ง', en: 'Functional Competency', c: '#FF7A1F', on: '#2b1200', b: ['IC', 'CPR', 'บันทึกทางการพยาบาล', 'นิเทศเชิงคลินิก (Coaching, Feedback)'] },
+    { n: 3, th: 'ความเชี่ยวชาญเฉพาะด้าน', en: 'Expert Competency', c: '#6426C4', on: '#fff', b: ['แนวปฏิบัติทางคลินิกโดยอิงหลักฐานเชิงประจักษ์', 'การดูแลบาดแผลออสโตมี', 'การดูแลผู้ป่วยระยะสุดท้าย', 'การดูแลผู้ป่วยประคับประคอง'] },
+    { n: 4, th: 'ผู้สืบทอดตำแหน่ง', en: 'Talent & Successor', c: '#5AAEEB', on: '#06263d', b: ['คลื่นลูกใหม่ทางการพยาบาล', 'เตรียมผู้สืบทอดตำแหน่งระดับต้น', 'เตรียมผู้สืบทอดตำแหน่งผู้บริหารระดับกลาง'] },
+    { n: 5, th: 'บริการ', en: 'Service', c: '#FFC21A', on: '#2c2000', b: ['สื่อสารเชิงบวกในงานสนับสนุน', 'ความร่วมมือในทีมสหสาขาวิชาชีพ', 'บริการแบบ Patient Centered Care', 'ผู้นำการขับเคลื่อนบริการในทีม'] },
+    { n: 6, th: 'จริยธรรมวิชาชีพ', en: 'Ethics', c: '#4FD9B4', on: '#04302a', b: ['จริยธรรมกับบทบาทผู้บริหาร', 'ผู้นำจริยธรรมในทีมพยาบาล', 'กฎหมายและจริยธรรมวิชาชีพ', 'จริยธรรมสำหรับ Non-clinical'] },
+    { n: 7, th: 'ความปลอดภัยและคุณภาพ', en: 'Safety & Quality', c: '#4F7F9F', on: '#fff', b: ['Safety & Quality Management', 'Quality for Lead Team', 'พื้นฐานสำหรับพยาบาลใหม่', 'พื้นฐานสำหรับ Non-clinical'] },
+    { n: 8, th: 'สมดุลชีวิต', en: 'Wellbeing', c: '#93C83E', on: '#1a2b00', b: ['Mindfulness Development', 'Growth & Outward Mindset', 'Work-life Integration & Fatigue Management', 'Healthy Workplace Culture'] }
   ];
+  /* กลุ่มหลัก 4 กลุ่มที่ใช้เลือกในเมนู */
+  const MAIN = { EX: { th: 'ผู้บริหารพยาบาล', ic: 'crown', g: ['EX'] }, RN: { th: 'พยาบาล', ic: 'nurse', g: ['RN'] }, PN: { th: 'ผู้ช่วยพยาบาล', ic: 'assist', g: ['PN'] }, ST: { th: 'เจ้าหน้าที่', ic: 'staff', g: ['NA', 'WO', 'AD', 'EM'] } };
   const st = (k, th, lv, be, key) => ({ k, th, lv, be, key });
   const KEY = ['พื้นฐาน', 'เตรียมความพร้อม', 'พัฒนายกระดับ', 'ทบทวน', 'อัปเดต'];
   const NEW = lv => st('ใหม่0-1', '0–1 ปี', lv, 'บุคลากรใหม่', KEY[0]);
@@ -69,6 +72,12 @@
     return { rows, need, ok, pct: need.length ? Math.round(ok.length / need.length * 100) : 100 };
   }
 
+  /* ปีงบประมาณ ต.ค. ถึง ก.ย. (พ.ศ.) และค่าอบรมต่อคน อัตราเริ่มต้นเป็นตัวเลขสมมติ */
+  const fyOf = d => { const [y, m] = d.split('-').map(Number); return y + 543 + (m >= 10 ? 1 : 0); };
+  const dayOf = c => { const d = (c && c.dur) || ''; return /เดือน/.test(d) ? 0 : /1\/2/.test(d) ? .5 : /1-2/.test(d) ? 1.5 : /1/.test(d) ? 1 : 0; };
+  const costOf = c => c ? S.cost[c.id] ?? (/เดือน/.test(c.dur || '') ? 6000 : (dayOf(c) || 1) * 800) : 0;
+  const spend = (u, y) => { const m = new Set(S.people.filter(p => p.u === u).map(p => p.id)); return S.recs.filter(r => r.st === 'ok' && m.has(r.pid) && fyOf(r.date) === y).reduce((a, r) => a + costOf(byId[r.cid]), 0); };
+
   function seed() {
     let x = 7; const rnd = () => (x = x * 16807 % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
     const F = 'กานต์ธิดา ปภาวี ศศิวรรณ ณิชารีย์ พิมพ์ลดา อรวรา ธนิดา วรัญญา ชลธิชา มนัสวี รวิสรา เบญญาภา ปุณยวีร์ สิรินทรา ภคพร นลินี จิดาภา ธีรเดช พชรพล กิตติภูมิ อนุวัฒน์ ชนาธิป วริศรา เขมิกา ลลิตา ญาดา พรนภา สุชานันท์ อัญชิสา นภัสสร ปริญญ์ กฤติน ดวงกมล รุ่งนภา สุภัสสรา ปานตา ชนิดา ภูริชญ์ เกวลิน มัณฑนา อารียา ศุภิสรา'.split(' ');
@@ -81,8 +90,8 @@
       mix.slice(0, 5 + ui % 3).forEach(([g, y]) => add({ g, y: Math.round((y + rnd() * .3) * 10) / 10 }));
       add({ g: extra[ui][0], y: extra[ui][1] });
     });
-    S = { sym: {}, people, recs, brush: [], bps: [], ses: [], log: [], ack: {} };
-    people.forEach((p, i) => { const q = [.72, .5, .6, .85, .4, .66][UNITS.indexOf(p.u)];
+    S = { sym: {}, people, recs, brush: [], bps: [], ses: [], log: [], cost: {}, budget: {} };
+    people.forEach((p, i) => { const full = i % 4 === 1, q = full ? 9 : [.72, .5, .6, .85, .4, .66][UNITS.indexOf(p.u)];
       coursesFor(p).forEach(c => { const s = statusOf(p, c); if (['due', 'late', 'past'].includes(s) && rnd() < (s === 'due' ? q * .8 : q)) recs.push({ id: 'R' + recs.length, pid: p.id, cid: c.id, date: shift(-Math.floor(30 + rnd() * 600)), st: 'ok', note: 'ผ่านเกณฑ์ตามที่กำหนด' }); }); });
     const wait = people.filter(p => p.u === UNITS[0] && p.g !== 'EX').slice(0, 3);
     wait.forEach((p, i) => { const r = planOf(p).rows.find(r => r.s === 'due' || r.s === 'late'); if (r) recs.push({ id: 'W' + i, pid: p.id, cid: r.c.id, date: shift(-3 - i * 4), st: 'wait', note: 'แนบใบประกาศแล้ว' }); });
@@ -90,12 +99,15 @@
     S.bps.push({ id: 'B1', name: 'Blueprint ห้องฉุกเฉิน ปี 2570', unit: UNITS[2], g: 'RN', pillars: [2, 5, 7], status: 'ok', at: shift(-6), items: [
       ...['P2-M3-Nurse-Nov-01-1', 'P2-M3-Nurse-C(3-6)-01-2', 'P5-M1-Nurse-(C3-6)-01-2', 'P7-M1-Nurse-C(3-5)-01-2'].map(id => ({ id, name: byId[id].name, p: byId[id].p, cells: Object.fromEntries(byId[id].marks.map(m => [m, byId[id].sym])) })),
       { id: 'U-ER-1', own: true, name: 'การคัดแยกผู้ป่วยฉุกเฉิน (หลักสูตรหน่วยงาน)', p: 2, cells: { 'N1-2': 'gate', 'N2-3': 'brush', 'N3-5': 'brush', 'N5+': 'brush' } }] });
+    /* งบตัวอย่าง: อิงยอดใช้ปีงบก่อน เพื่อให้เห็นทั้งหน่วยงานที่งบพอและไม่พอ */
+    S.cost = {}; S.budget = {}; const y0 = fyOf(iso(new Date()));
+    UNITS.forEach((u, i) => { const v = spend(u, y0 - 1); [y0 - 1, y0].forEach(y => { (S.budget[y] ||= {})[u] = Math.max(5000, Math.round(v * [1.2, .9, 1.35, 1.05, .95, 1.5][i] / 1000) * 1000); }); });
     S.log.push({ t: new Date().toISOString(), w: 'ระบบ', a: 'สร้างข้อมูลตัวอย่าง' });
     return S;
   }
-  const K = 'mbp-demo-v1'; let S;
+  const K = 'mbp-demo-v3'; let S;
   try { S = JSON.parse(localStorage.getItem(K)); } catch (e) { S = null; }
-  if (!S || !S.people || !S.bps) seed();
+  if (!S || !S.people || !S.bps || !S.budget) seed();
   const save = (who, what) => { if (what) S.log.unshift({ t: new Date().toISOString(), w: who, a: what }); S.log.length = Math.min(S.log.length, 200); try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { /* ใช้ต่อได้โดยไม่จำค่า */ } };
-  window.BP = { PILLARS, GROUPS, SYM, UNITS, base, byId, catOf, symOf, stationIndex, coursesFor, statusOf, planOf, iso, shift, save, get S() { return S; }, reset() { try { localStorage.removeItem(K); } catch (e) {} seed(); save(); } };
+  window.BP = { PILLARS, MAIN, fyOf, dayOf, costOf, spend, GROUPS, SYM, UNITS, base, byId, catOf, symOf, stationIndex, coursesFor, statusOf, planOf, iso, shift, save, get S() { return S; }, reset() { try { localStorage.removeItem(K); } catch (e) {} seed(); save(); } };
 })();

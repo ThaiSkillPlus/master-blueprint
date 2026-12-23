@@ -2,31 +2,38 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Master Blueprint การพยาบาล</title>
-<meta name="claude:search" content="ระบบเส้นทางพัฒนาบุคลากรทางการพยาบาล แสดง Training Road Map 104 หลักสูตรเป็นแผนที่แบบรถไฟฟ้า 8 สาย ค้นหาหลักสูตร ติดตามการอบรมรายคน ดูภาพรวมหน่วยงาน และสร้าง Blueprint ของหน่วยงานเอง ใช้ข้อมูลบุคลากรสมมติ พื้นขาวกับเขียวน้ำทะเลเข้ม training roadmap, competency map, LMS">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เส้นทางพยาบาล | Nurse Training Road Map</title>
+<meta name="description" content="เส้นทางพัฒนาบุคลากรพยาบาล 8 Pillars รุ่นทดลองภายในทีม">
+<meta name="theme-color" content="#0A4A55">
+<meta name="apple-mobile-web-app-title" content="เส้นทางพยาบาล">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="assets/style.css?v=0.2.0">
+<link rel="stylesheet" href="assets/style.css?v=0.3.0">
 </head>
 <body class="locked">
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 <header class="top">
-  <a class="brand" href="#home" aria-label="หน้าแรก Master Blueprint">
-    <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M5 30h8L27 12h8" fill="none" stroke="#FFB000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12h8l14 18h8" fill="none" stroke="#35C3F0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="21" r="5.5" fill="#fff" stroke="#003F49" stroke-width="3"/></svg>
-    <span><b>Master Blueprint</b><small>ฝ่ายการพยาบาล รพ.สมเด็จฯ ศรีราชา</small></span>
+  <a class="brand" href="#home" aria-label="หน้าแรก เส้นทางพยาบาล">
+    <img src="assets/icons/icon-192.png" width="40" height="40" alt="">
+    <span><b>เส้นทางพยาบาล</b><small>Nurse Training Road Map</small></span>
   </a>
   <nav id="nav" aria-label="เมนูหลัก"></nav>
-  <div class="who"><label for="role">ดูในฐานะ</label><select id="role"></select><button type="button" id="out" class="btn s w">ออก</button></div>
+  <div class="who"><label for="role">ดูในฐานะ</label><select id="role"></select><button type="button" id="out" class="btn s">ออก</button></div>
 </header>
-<main id="main" tabindex="-1"><p class="boot">กำลังเปิดแผนที่เส้นทาง…</p></main>
+<main id="main" tabindex="-1"><p class="boot">กำลังเปิดระบบ…</p></main>
 <footer class="foot">
-  <div><b>Master Blueprint การพยาบาล</b><p>ต้นแบบรุ่น 0.2 สำหรับตรวจและทดลองใช้ เนื้อหาหลักสูตรมาจากเล่ม Master HRD Blueprint ฝ่ายการพยาบาล ส่วนรายชื่อบุคลากรและผลอบรมเป็นข้อมูลสมมติทั้งหมด</p></div>
-  <div class="footlinks"><a href="#login">ตัวอย่างการเข้าใช้จริง</a><a href="#learn">วิธีใช้งาน</a><a href="#delivery">รายงานส่งมอบ</a><button type="button" class="link" data-act="reset">คืนค่าข้อมูลตัวอย่าง</button></div>
+  <div><b>เส้นทางพัฒนาบุคลากรพยาบาล รุ่น 0.3 (ทดลองภายในทีม)</b><p>เนื้อหาหลักสูตรมาจากเล่ม Master HRD Blueprint ฝ่ายการพยาบาล โรงพยาบาลสมเด็จพระบรมราชเทวี ณ ศรีราชา รายชื่อบุคลากร ผลอบรม งบ และค่าใช้จ่ายเป็นข้อมูลสมมติ</p></div>
+  <div class="footlinks"><a href="#learn">วิธีใช้</a><a href="#delivery">รายงานส่งมอบ</a></div>
 </footer>
 <nav id="tabs" class="tabs" aria-label="เมนูมือถือ"></nav>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="tour" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="assets/gate.js?v=0.2.0"></script>
+<script src="assets/icons.js?v=0.3.0"></script>
+<script src="assets/gate.js?v=0.3.0"></script>
 </body>
 </html>
