@@ -3,14 +3,14 @@
 (() => {
   /* ชื่อ สี และสาระหลัก อ้างอิงสไลด์ "สรุป Master Blueprint ของฝ่ายการพยาบาล" */
   const PILLARS = [
-    { n: 1, th: 'ภาวะผู้นำทางการพยาบาล', en: 'Nurse Leadership', c: '#1B8F6E', on: '#fff', b: ['การสื่อสาร', 'การแก้ปัญหาและตัดสินใจ', 'ยืดหยุ่น ปรับตัว'] },
-    { n: 2, th: 'สมรรถนะประจำตำแหน่ง', en: 'Functional Competency', c: '#FF7A1F', on: '#2b1200', b: ['IC', 'CPR', 'บันทึกทางการพยาบาล', 'นิเทศเชิงคลินิก (Coaching, Feedback)'] },
-    { n: 3, th: 'ความเชี่ยวชาญเฉพาะด้าน', en: 'Expert Competency', c: '#6426C4', on: '#fff', b: ['แนวปฏิบัติทางคลินิกโดยอิงหลักฐานเชิงประจักษ์', 'การดูแลบาดแผลออสโตมี', 'การดูแลผู้ป่วยระยะสุดท้าย', 'การดูแลผู้ป่วยประคับประคอง'] },
-    { n: 4, th: 'ผู้สืบทอดตำแหน่ง', en: 'Talent & Successor', c: '#5AAEEB', on: '#06263d', b: ['คลื่นลูกใหม่ทางการพยาบาล', 'เตรียมผู้สืบทอดตำแหน่งระดับต้น', 'เตรียมผู้สืบทอดตำแหน่งผู้บริหารระดับกลาง'] },
-    { n: 5, th: 'บริการ', en: 'Service', c: '#FFC21A', on: '#2c2000', b: ['สื่อสารเชิงบวกในงานสนับสนุน', 'ความร่วมมือในทีมสหสาขาวิชาชีพ', 'บริการแบบ Patient Centered Care', 'ผู้นำการขับเคลื่อนบริการในทีม'] },
-    { n: 6, th: 'จริยธรรมวิชาชีพ', en: 'Ethics', c: '#4FD9B4', on: '#04302a', b: ['จริยธรรมกับบทบาทผู้บริหาร', 'ผู้นำจริยธรรมในทีมพยาบาล', 'กฎหมายและจริยธรรมวิชาชีพ', 'จริยธรรมสำหรับ Non-clinical'] },
-    { n: 7, th: 'ความปลอดภัยและคุณภาพ', en: 'Safety & Quality', c: '#4F7F9F', on: '#fff', b: ['Safety & Quality Management', 'Quality for Lead Team', 'พื้นฐานสำหรับพยาบาลใหม่', 'พื้นฐานสำหรับ Non-clinical'] },
-    { n: 8, th: 'สมดุลชีวิต', en: 'Wellbeing', c: '#93C83E', on: '#1a2b00', b: ['Mindfulness Development', 'Growth & Outward Mindset', 'Work-life Integration & Fatigue Management', 'Healthy Workplace Culture'] }
+    { n: 1, s: 'ผู้นำ', th: 'ภาวะผู้นำทางการพยาบาล', en: 'Nurse Leadership', c: '#1B8F6E', on: '#fff', b: ['การสื่อสาร', 'การแก้ปัญหาและตัดสินใจ', 'ยืดหยุ่น ปรับตัว'] },
+    { n: 2, s: 'สมรรถนะ', th: 'สมรรถนะประจำตำแหน่ง', en: 'Functional Competency', c: '#FF7A1F', on: '#2b1200', b: ['IC', 'CPR', 'บันทึกทางการพยาบาล', 'นิเทศเชิงคลินิก (Coaching, Feedback)'] },
+    { n: 3, s: 'เชี่ยวชาญ', th: 'ความเชี่ยวชาญเฉพาะด้าน', en: 'Expert Competency', c: '#6426C4', on: '#fff', b: ['แนวปฏิบัติทางคลินิกโดยอิงหลักฐานเชิงประจักษ์', 'การดูแลบาดแผลออสโตมี', 'การดูแลผู้ป่วยระยะสุดท้าย', 'การดูแลผู้ป่วยประคับประคอง'] },
+    { n: 4, s: 'ผู้สืบทอด', th: 'ผู้สืบทอดตำแหน่ง', en: 'Talent & Successor', c: '#5AAEEB', on: '#06263d', b: ['คลื่นลูกใหม่ทางการพยาบาล', 'เตรียมผู้สืบทอดตำแหน่งระดับต้น', 'เตรียมผู้สืบทอดตำแหน่งผู้บริหารระดับกลาง'] },
+    { n: 5, s: 'บริการ', th: 'บริการ', en: 'Service', c: '#FFC21A', on: '#2c2000', b: ['สื่อสารเชิงบวกในงานสนับสนุน', 'ความร่วมมือในทีมสหสาขาวิชาชีพ', 'บริการแบบ Patient Centered Care', 'ผู้นำการขับเคลื่อนบริการในทีม'] },
+    { n: 6, s: 'จริยธรรม', th: 'จริยธรรมวิชาชีพ', en: 'Ethics', c: '#4FD9B4', on: '#04302a', b: ['จริยธรรมกับบทบาทผู้บริหาร', 'ผู้นำจริยธรรมในทีมพยาบาล', 'กฎหมายและจริยธรรมวิชาชีพ', 'จริยธรรมสำหรับ Non-clinical'] },
+    { n: 7, s: 'คุณภาพ', th: 'ความปลอดภัยและคุณภาพ', en: 'Safety & Quality', c: '#4F7F9F', on: '#fff', b: ['Safety & Quality Management', 'Quality for Lead Team', 'พื้นฐานสำหรับพยาบาลใหม่', 'พื้นฐานสำหรับ Non-clinical'] },
+    { n: 8, s: 'สมดุลชีวิต', th: 'สมดุลชีวิต', en: 'Wellbeing', c: '#93C83E', on: '#1a2b00', b: ['Mindfulness Development', 'Growth & Outward Mindset', 'Work-life Integration & Fatigue Management', 'Healthy Workplace Culture'] }
   ];
   /* กลุ่มหลัก 4 กลุ่มที่ใช้เลือกในเมนู */
   const MAIN = { EX: { th: 'ผู้บริหารพยาบาล', ic: 'crown', g: ['EX'] }, RN: { th: 'พยาบาล', ic: 'nurse', g: ['RN'] }, PN: { th: 'ผู้ช่วยพยาบาล', ic: 'assist', g: ['PN'] }, ST: { th: 'เจ้าหน้าที่', ic: 'staff', g: ['NA', 'WO', 'AD', 'EM'] } };
@@ -96,7 +96,7 @@
     const wait = people.filter(p => p.u === UNITS[0] && p.g !== 'EX').slice(0, 3);
     wait.forEach((p, i) => { const r = planOf(p).rows.find(r => r.s === 'due' || r.s === 'late'); if (r) recs.push({ id: 'W' + i, pid: p.id, cid: r.c.id, date: shift(-3 - i * 4), st: 'wait', note: 'แนบใบประกาศแล้ว' }); });
     [['P2-M3-Nurse-C(3-6)-01-2', 14, 30, 'ห้องประชุม 1'], ['P7-M1-Nurse-C(3-5)-01-2', 21, 40, 'ห้องประชุม 2'], ['P5-M1-Nurse-(C3-6)-01-2', 35, 40, 'ห้องประชุม 1'], ['P2-M7-PN-C(2-5)-02-2', 42, 25, 'ห้องฝึกปฏิบัติ'], ['P4-M3-Nurse-C(7-9)-09', 56, 20, 'ห้องประชุม 3']].forEach(([cid, d, seats, place], i) => { const who = people.filter(p => { const s = statusOf(p, byId[cid]); return s === 'due' || s === 'late'; }).slice(1, 6).map(p => p.id); S.ses.push({ id: 'S' + i, cid, date: shift(d), seats, place, who }); });
-    S.bps.push({ id: 'B1', name: 'Blueprint ห้องฉุกเฉิน ปี 2570', unit: UNITS[2], g: 'RN', pillars: [2, 5, 7], status: 'ok', at: shift(-6), items: [
+    S.bps.push({ id: 'B1', name: 'Blueprint ห้องฉุกเฉิน', unit: UNITS[2], g: 'RN', pillars: [2, 5, 7], status: 'ok', at: shift(-6), items: [
       ...['P2-M3-Nurse-Nov-01-1', 'P2-M3-Nurse-C(3-6)-01-2', 'P5-M1-Nurse-(C3-6)-01-2', 'P7-M1-Nurse-C(3-5)-01-2'].map(id => ({ id, name: byId[id].name, p: byId[id].p, cells: Object.fromEntries(byId[id].marks.map(m => [m, byId[id].sym])) })),
       { id: 'U-ER-1', own: true, name: 'การคัดแยกผู้ป่วยฉุกเฉิน (หลักสูตรหน่วยงาน)', p: 2, cells: { 'N1-2': 'gate', 'N2-3': 'brush', 'N3-5': 'brush', 'N5+': 'brush' } }] });
     /* งบตัวอย่าง: อิงยอดใช้ปีงบก่อน เพื่อให้เห็นทั้งหน่วยงานที่งบพอและไม่พอ */
@@ -105,7 +105,7 @@
     S.log.push({ t: new Date().toISOString(), w: 'ระบบ', a: 'สร้างข้อมูลตัวอย่าง' });
     return S;
   }
-  const K = 'mbp-demo-v3'; let S;
+  const K = BRAND.key + 'data-v4'; let S;
   try { S = JSON.parse(localStorage.getItem(K)); } catch (e) { S = null; }
   if (!S || !S.people || !S.bps || !S.budget) seed();
   const save = (who, what) => { if (what) S.log.unshift({ t: new Date().toISOString(), w: who, a: what }); S.log.length = Math.min(S.log.length, 200); try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { /* ใช้ต่อได้โดยไม่จำค่า */ } };
