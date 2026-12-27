@@ -8,7 +8,7 @@
   const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
   let file;
   async function unlock(code, fresh) {
-    file ||= await (await fetch('assets/data.enc.json?v=0.4.0')).json();
+    file ||= await (await fetch('assets/data.enc.json?v=0.5.0')).json();
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(code)), 'PBKDF2', false, ['deriveKey']);
     for (const k of file.keys) {
       let raw;
@@ -21,7 +21,7 @@
       window.BP_RANK = k.rank; window.BP_FRESH = fresh; ss.set(code, fresh && $('#gkeep') && $('#gkeep').checked);
       if (fresh && location.hash) history.replaceState(null, '', location.pathname);
       document.body.classList.remove('locked');
-      await add('assets/report.js?v=0.4.0'); await add('assets/store.js?v=0.4.0'); await add('assets/app.js?v=0.4.0');
+      await add('assets/report.js?v=0.5.0'); await add('assets/config.js?v=0.5.0'); await add('assets/store.js?v=0.5.0'); await add('assets/app.js?v=0.5.0');
       return true;
     }
     return false;
