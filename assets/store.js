@@ -1,7 +1,7 @@
 /* ชั้นข้อมูลของระบบ
    ต้นแบบนี้เก็บข้อมูลไว้ในเบราว์เซอร์ของผู้ทดลอง ตอนใช้งานจริงให้เปลี่ยน load/save ไปเรียก Apps Script โดยไม่ต้องแก้หน้าจอ */
 (() => {
-  const { PILLARS, MAIN, GROUPS, MOD, UNITS, BOSS, MIX, EXTRA, SES, SEED } = window.BP_CFG;
+  const { PILLARS, MAIN, GROUPS, MOD, UNITS, BOSS, MIX, EXTRA, SES, SEED } = window.BP_CFG, SU = SEED.unit || UNITS[2];
   /* ความหมายตามที่ทีมอาจารย์ยืนยันเมื่อ 22 ธ.ค. 2569 */
   const SYM = {
     once: { ch: '■', th: 'เรียนครั้งเดียว', d: 'เรียนครั้งเดียวตลอดช่วงเวลาอายุงาน' },
@@ -36,9 +36,11 @@
   }
   /* สถานะของหลักสูตรสำหรับหนึ่งคน
      ใช้ช่วงแรกถึงช่วงสุดท้ายที่มีสัญลักษณ์ ช่องที่เว้นตรงกลางจึงไม่ทำให้สิทธิ์เรียนหายไป */
+  /* ดัชนีผลอบรมรายคน สร้างใหม่เมื่อจำนวนรายการเปลี่ยน */
+  let ix, ixA, ixN; const recsOf = id => { if (ixA !== S.recs || ixN !== S.recs.length) { ix = {}; S.recs.forEach(r => (ix[r.pid] ||= []).push(r)); ixA = S.recs; ixN = S.recs.length; } return ix[id] || []; };
   function statusOf(p, c) {
     const g = GROUPS[p.g], me = stationIndex(p), at = c.marks.filter(m => !(c.at && c.at[m] === 'again')).map(m => g.st.findIndex(s => s.k === m)).filter(i => i >= 0);
-    const rec = S.recs.filter(r => r.pid === p.id && r.cid === c.id).sort((a, b) => a.date < b.date ? 1 : -1);
+    const rec = recsOf(p.id).filter(r => r.cid === c.id).sort((a, b) => a.date < b.date ? 1 : -1);
     if (S.brush.some(b => b.pid === p.id && b.cid === c.id && !b.done)) return 'again';
     if (rec.some(r => r.st === 'ok')) return 'done';
     if (rec.some(r => r.st === 'wait')) return 'wait';
@@ -66,25 +68,25 @@
     const people = [], recs = []; let n = 0;
     UNITS.forEach((u, ui) => {
       const add = o => { people.push({ id: 'D' + String(n + 1).padStart(3, '0'), name: F[n % F.length] + ' ' + L[(n * 3 + ui) % L.length], u, ...o }); n++; };
-      add({ ...BOSS, y: ui === 2 ? .5 : 3 + ui });
-      MIX.slice(0, 5 + ui % 3).forEach(([g, y]) => add({ g, y: Math.round((y + rnd() * .3) * 10) / 10 }));
-      add({ g: EXTRA[ui][0], y: EXTRA[ui][1] });
+      add({ ...BOSS, y: ui === 2 ? .5 : 3 + ui % 6 });
+      MIX.slice(0, 4 + ui % 2).forEach(([g, y]) => add({ g, y: Math.round((y + rnd() * .3) * 10) / 10 }));
+      add({ g: EXTRA[ui % 6][0], y: EXTRA[ui % 6][1] });
     });
     S = { sym: {}, people, recs, brush: [], bps: [], ses: [], log: [], cost: {}, budget: {} };
-    people.forEach((p, i) => { const full = i % 4 === 1, q = full ? 9 : [.72, .5, .6, .85, .4, .66][UNITS.indexOf(p.u)];
+    people.forEach((p, i) => { const full = i % 4 === 1, q = full ? 9 : [.72, .5, .6, .85, .4, .66][UNITS.indexOf(p.u) % 6];
       coursesFor(p).forEach(c => { const s = statusOf(p, c); if (['due', 'late', 'past'].includes(s) && rnd() < (s === 'due' ? q * .8 : q)) recs.push({ id: 'R' + recs.length, pid: p.id, cid: c.id, date: shift(-Math.floor(30 + rnd() * 600)), st: 'ok', note: 'ผ่านเกณฑ์ตามที่กำหนด' }); }); });
     const wait = people.filter(p => p.u === UNITS[0] && p.g !== BOSS.g).slice(0, 3);
     wait.forEach((p, i) => { const r = planOf(p).rows.find(r => r.s === 'due' || r.s === 'late'); if (r) recs.push({ id: 'W' + i, pid: p.id, cid: r.c.id, date: shift(-3 - i * 4), st: 'wait', note: 'แนบใบประกาศแล้ว' }); });
     [[14, 30, 'ห้องประชุม 1'], [21, 40, 'ห้องประชุม 2'], [35, 40, 'ห้องประชุม 1'], [42, 25, 'ห้องฝึกปฏิบัติ'], [56, 20, 'ห้องประชุม 3']].map((x, i) => [SES[i], ...x]).forEach(([cid, d, seats, place], i) => { const who = people.filter(p => { const s = statusOf(p, byId[cid]); return s === 'due' || s === 'late'; }).slice(1, 6).map(p => p.id); S.ses.push({ id: 'S' + i, cid, date: shift(d), seats, place, who }); });
-    S.bps.push({ id: 'B1', name: 'Blueprint ' + UNITS[2], unit: UNITS[2], func: BRAND.fnSeed, groups: [SEED.g], status: 'ok', mapped: true, skip: [], at: shift(-6), items: [
+    S.bps.push({ id: 'B1', name: 'Blueprint ' + SU, unit: SU, func: BRAND.fnSeed, groups: [SEED.g], status: 'ok', mapped: true, skip: [], at: shift(-6), items: [
       ...SEED.ids.map(id => byId[id]).map(c => ({ id: c.id, g: SEED.g, name: c.name, p: c.p, cells: Object.fromEntries(c.marks.filter(m => GROUPS[SEED.g].st.some(s => s.k === m)).map(m => [m, symAt(c, m)])) })), ...SEED.own.map(o => ({ own: true, g: SEED.g, ...o }))] });
     /* งบตัวอย่าง: อิงยอดใช้ปีงบก่อน เพื่อให้เห็นทั้งหน่วยงานที่งบพอและไม่พอ */
     S.cost = {}; S.budget = {}; const y0 = fyOf(iso(new Date()));
-    UNITS.forEach((u, i) => { const v = spend(u, y0 - 1); [y0 - 1, y0].forEach(y => { (S.budget[y] ||= {})[u] = Math.max(5000, Math.round(v * [1.2, .9, 1.35, 1.05, .95, 1.5][i] / 1000) * 1000); }); });
+    UNITS.forEach((u, i) => { const v = spend(u, y0 - 1); [y0 - 1, y0].forEach(y => { (S.budget[y] ||= {})[u] = Math.max(5000, Math.round(v * [1.2, .9, 1.35, 1.05, .95, 1.5][i % 6] / 1000) * 1000); }); });
     S.log.push({ t: new Date().toISOString(), w: 'ระบบ', a: 'สร้างข้อมูลตัวอย่าง' });
     return S;
   }
-  const K = BRAND.key + 'data-v5'; let S;
+  const K = BRAND.key + 'data-v6'; let S;
   try { S = JSON.parse(localStorage.getItem(K)); } catch (e) { S = null; }
   if (!S || !S.people || !S.bps || !S.budget) seed();
   const save = (who, what) => { if (what) S.log.unshift({ t: new Date().toISOString(), w: who, a: what }); S.log.length = Math.min(S.log.length, 200); try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { /* ใช้ต่อได้โดยไม่จำค่า */ } };
